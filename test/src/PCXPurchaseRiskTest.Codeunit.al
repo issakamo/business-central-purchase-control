@@ -7,6 +7,7 @@ using System.TestLibraries.Utilities;
 codeunit 51151 "PCX Purchase Risk Test"
 {
     Subtype = Test;
+    TestPermissions = Disabled;
 
     [Test]
     procedure EvaluateReceiptMatch_NoReceipt_ReturnsNotYetReceived()

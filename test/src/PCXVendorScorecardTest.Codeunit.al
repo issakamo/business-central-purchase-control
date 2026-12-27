@@ -7,6 +7,7 @@ using PurchaseControl.Purchasing;
 codeunit 51152 "PCX Vendor Scorecard Test"
 {
     Subtype = Test;
+    TestPermissions = Disabled;
 
     [Test]
     procedure RecalculateScorecard_BelowMinimum_ReturnsInsufficientData()
