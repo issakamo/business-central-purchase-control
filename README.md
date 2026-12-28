@@ -3,6 +3,7 @@
 # Business Central Purchase Control
 
 Purchase order risk detection and 3-way match validation for Dynamics 365 Business Central.
+[![CI/CD](https://github.com/issakamo/business-central-purchase-control/actions/workflows/CICD.yaml/badge.svg)](https://github.com/issakamo/business-central-purchase-control/actions/workflows/CICD.yaml)
 
 ## Business Problem
 
@@ -74,6 +75,10 @@ docs/           Architecture and design documentation
 | Standard page integration | Purchase Order / Vendor Card extensions |
 | Reporting | `PCX Purchase Risk Summary`, `PCX Risk Report Mgt` |
 | Security | `PCX Purchase Risk User`, `PCX Purchase Risk Manager` permission sets |
+
+## Continuous integration
+
+Every push to `main` is built and tested on GitHub with [AL-Go for GitHub](https://github.com/microsoft/AL-Go). The app and test app are compiled against the latest US Business Central sandbox, all 25 automated tests run, and the build fails if any test fails. One test runs as a user without a Purchase Control permission set, which confirms that ordinary purchasing users can release and post orders while the risk engine still records its assessment.
 
 ## Testing
 
