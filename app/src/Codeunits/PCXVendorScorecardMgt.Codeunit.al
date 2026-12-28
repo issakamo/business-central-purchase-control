@@ -9,6 +9,10 @@ codeunit 51102 "PCX Vendor Scorecard Mgt"
     var
         MinimumAssessmentsForRating: Integer;
 
+    // Called from AssessPurchaseOrder during release and posting, so it
+    // needs the same inherent permissions as its caller.
+    [InherentPermissions(PermissionObjectType::TableData, Database::"PCX Purchase Risk Assessment", 'R')]
+    [InherentPermissions(PermissionObjectType::TableData, Database::"PCX Vendor Scorecard", 'RIM')]
     procedure RecalculateScorecard(VendorNo: Code[20])
     var
         Assessment: Record "PCX Purchase Risk Assessment";

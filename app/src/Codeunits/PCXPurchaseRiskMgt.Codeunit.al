@@ -6,6 +6,11 @@ using Microsoft.Purchases.History;
 
 codeunit 51100 "PCX Purchase Risk Mgt"
 {
+    // Runs inside standard posting and release, so every purchasing user
+    // reaches it, not only users with a Purchase Control permission set.
+    // Inherent permissions let this method write the audit record without
+    // granting those users direct access to the risk tables.
+    [InherentPermissions(PermissionObjectType::TableData, Database::"PCX Purchase Risk Assessment", 'I')]
     procedure AssessPurchaseOrder(var PurchaseHeader: Record "Purchase Header"; RiskTrigger: Enum "PCX Risk Trigger")
     var
         Assessment: Record "PCX Purchase Risk Assessment";
@@ -48,6 +53,7 @@ codeunit 51100 "PCX Purchase Risk Mgt"
         end;
     end;
 
+    [InherentPermissions(PermissionObjectType::TableData, Database::"PCX Purchase Risk Assessment", 'R')]
     local procedure IsRedundantAssessment(DocumentNo: Code[20]; MatchStatus: Enum "PCX Match Status"; RiskLevel: Enum "PCX Risk Level"; Overdue: Boolean): Boolean
     var
         LastAssessment: Record "PCX Purchase Risk Assessment";
