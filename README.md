@@ -1,9 +1,9 @@
 ▶ **[Watch the demo video (7 min)](https://youtu.be/cMcnb_IZdMk)**
 
 # Business Central Purchase Control
+[![CI/CD](https://github.com/issakamo/business-central-purchase-control/actions/workflows/CICD.yaml/badge.svg)](https://github.com/issakamo/business-central-purchase-control/actions/workflows/CICD.yaml)
 
 Purchase order risk detection and 3-way match validation for Dynamics 365 Business Central.
-[![CI/CD](https://github.com/issakamo/business-central-purchase-control/actions/workflows/CICD.yaml/badge.svg)](https://github.com/issakamo/business-central-purchase-control/actions/workflows/CICD.yaml)
 
 ## Business Problem
 
