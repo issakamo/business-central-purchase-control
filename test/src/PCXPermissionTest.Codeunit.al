@@ -2,6 +2,7 @@ namespace PurchaseControl.Purchasing.Test;
 
 using Microsoft.Purchases.Document;
 using PurchaseControl.Purchasing;
+using System.TestLibraries.Utilities;
 
 codeunit 51153 "PCX Permission Test"
 {
